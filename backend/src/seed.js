@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import { mlClient } from "./routing.js";
+const { classify } = mlClient(process.env.ML_URL || "http://127.0.0.1:8000");
 import { initialize, Department, Ticket, User } from "./models.js";
 const { MONGODB_URI, DEMO_PASSWORD } = process.env;
 if (
@@ -122,6 +124,7 @@ for (const [
   );
   const resolved = [7, 8, 9, 10, 11].includes(i);
   const answered = resolved || i === 2;
+  const route = await classify({ subject, description });
   await Ticket.create({
     code: String(1048 - i),
     subject,
@@ -134,6 +137,17 @@ for (const [
       department?.equals(billing) && ![4, 5].includes(i) ? agent.id : null,
     status: resolved ? "Resolved" : answered ? "In progress" : "Open",
     review: !category,
+    prediction: route.prediction,
+    // Open the demo with a live, pre-claimed classification for agent review.
+    ...(i === 0
+      ? {
+          ...route,
+          assignee:
+            route.review || billing._id.equals(route.department)
+              ? agent.id
+              : null,
+        }
+      : {}),
     createdAt: time,
     updatedAt: time,
     messages: answered

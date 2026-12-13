@@ -54,16 +54,14 @@ export function createApp({
         .json({ error: "Ticket changed. Refresh and retry." });
     const status = error.status || 500;
     if (status === 500) console.error(error.name);
-    res
-      .status(status)
-      .json({
-        error:
-          status === 500
-            ? "Unexpected server error"
-            : error.type
-              ? "Invalid request body"
-              : error.message,
-      });
+    res.status(status).json({
+      error:
+        status === 500
+          ? "Unexpected server error"
+          : error.type
+            ? "Invalid request body"
+            : error.message,
+    });
   });
   return app;
 }
