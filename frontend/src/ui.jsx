@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "./components/ui/button";
 export { Button };
 export const title = (s) =>
-  s ? s[0] + s.slice(1).toLowerCase() : "Unclassified";
+  s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : "Unclassified";
 export const pct = (n) => (100 * n).toFixed(2) + "%";
 export const date = (d) =>
   new Date(d).toLocaleString("en-US", {

@@ -141,6 +141,8 @@ for (const [
     // Open the demo with a live, pre-claimed classification for agent review.
     ...(i === 0
       ? {
+          category: null,
+          department: null,
           ...route,
           assignee:
             route.review || billing._id.equals(route.department)

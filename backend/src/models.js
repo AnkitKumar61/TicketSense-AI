@@ -48,6 +48,12 @@ export const Department = model(
       categories: [{ type: String, enum: categories }],
     },
     { optimisticConcurrency: true },
+  ).index(
+    { categories: 1 },
+    {
+      unique: true,
+      partialFilterExpression: { "categories.0": { $exists: true } },
+    },
   ),
 );
 export const Ticket = model(

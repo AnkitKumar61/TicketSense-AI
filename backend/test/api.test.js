@@ -99,6 +99,31 @@ test("ticket privacy, review, correction, reply, resolution and reopening", asyn
   await agent.get(path).expect(404);
   await admin.get("/api/admin/analytics").expect(200);
 });
+test("two agents cannot claim the same review", async () => {
+  const other = request.agent(app);
+  const email = "second-agent@example.test";
+  const department = await Department.findOne({ name: "Billing" });
+  await User.create({
+    email,
+    name: "Second agent",
+    password: await bcrypt.hash(password, 4),
+    role: "agent",
+    department: department.id,
+  });
+  await other.post("/api/login").send({ email, password }).expect(200);
+  const { body } = await customer
+    .post("/api/tickets")
+    .send({ subject: "Duplicate charge", description: "Can someone help me?" })
+    .expect(201);
+  const path = "/api/tickets/" + body._id;
+  const results = await Promise.all(
+    [agent, other].map((client) => client.patch(path).send({ claim: true })),
+  );
+  assert.equal(results.filter((r) => r.status === 200).length, 1);
+  assert.equal(results.filter((r) => [404, 409].includes(r.status)).length, 1);
+  const loser = results[0].status === 200 ? other : agent;
+  await loser.get(path).expect(404);
+});
 test("department mapping conflicts and disabled sessions", async () => {
   await admin
     .post("/api/admin/departments")

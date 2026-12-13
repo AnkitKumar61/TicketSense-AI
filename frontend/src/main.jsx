@@ -1,3 +1,4 @@
+import { Input } from "./components/ui/input";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster, toast } from "sonner";
@@ -71,7 +72,7 @@ function Login({ enter }) {
           {register && (
             <label>
               Full name
-              <input
+              <Input
                 required
                 name="name"
                 autoComplete="name"
@@ -82,7 +83,7 @@ function Login({ enter }) {
           )}
           <label>
             Email address
-            <input
+            <Input
               required
               type="email"
               name="email"
@@ -92,7 +93,7 @@ function Login({ enter }) {
           </label>
           <label>
             Password
-            <input
+            <Input
               required
               type="password"
               name="password"

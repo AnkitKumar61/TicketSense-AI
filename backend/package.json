@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "demo": "node demo.js",
+    "test:e2e": "node demo.js --test",
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "seed": "node --env-file-if-exists=.env src/seed.js",

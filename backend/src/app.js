@@ -47,7 +47,9 @@ export function createApp({
     if (error.code === 11000)
       return res
         .status(409)
-        .json({ error: "Email or department already exists" });
+        .json({
+          error: "Email, department or category assignment already exists",
+        });
     if (error.name === "VersionError")
       return res
         .status(409)

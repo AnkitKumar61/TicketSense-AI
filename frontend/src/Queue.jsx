@@ -1,3 +1,4 @@
+import { Input } from "./components/ui/input";
 import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
 import {
@@ -55,7 +56,7 @@ function NewTicket({ close, created }) {
       >
         <label>
           Subject
-          <input
+          <Input
             name="subject"
             required
             minLength={3}
@@ -157,7 +158,7 @@ export function Queue({ user, config }) {
           </div>
           <div className="search">
             <Search size={16} />
-            <input
+            <Input
               type="search"
               placeholder="Search tickets…"
               aria-label="Search tickets"
@@ -178,6 +179,7 @@ export function Queue({ user, config }) {
                 onClick={() => {
                   tab(f);
                   select(null);
+                  open(false);
                 }}
               >
                 {f}
@@ -452,7 +454,7 @@ function Details({ ticket: t, config, busy, update, mustClaim }) {
         <div className="row mt-5">
           <b>{title(p?.category)}</b>
           <span className="muted">
-            {score != null ? Math.round(score * 100) + "%" : "—"}
+            {score != null ? (score * 100).toFixed(1) + "%" : "—"}
           </span>
         </div>
         <div className="meter">
