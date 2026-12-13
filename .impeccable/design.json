@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:30:00Z",
+  "title": "Design System: TicketSense AI",
+  "extensions": {
+    "breakpoints": {
+      "mobile": "820px",
+      "details": "1120px"
+    },
+    "focus": {
+      "outline": "2px solid #6050CE",
+      "offset": "2px"
+    },
+    "motion": {
+      "loading": "Spin only the pending refresh or loading indicator."
+    }
+  }
+}
